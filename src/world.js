@@ -818,23 +818,37 @@ export function createWorld(scene, harbor, options = {}) {
   });
   const wake = new THREE.Points(wakeGeo, wakeMat);
   wake.frustumCulled = false;
+  wake.visible = !reducedMotion;
   scene.add(wake);
   let wakeCursor = 0;
   let wakeTimer = 0;
 
   function update(time, state) {
-    waterMaterial.uniforms.uTime.value = time;
-    beamGroup.rotation.y = time * 0.42;
+    if (reducedMotion) {
+      waterMaterial.uniforms.uTime.value = 0;
+    } else {
+      waterMaterial.uniforms.uTime.value = time;
+      beamGroup.rotation.y = time * 0.42;
+    }
     for (const buoy of buoys) {
-      buoy.position.y = 0.05 + Math.sin(time * 0.9 + buoy.userData.phase) * 0.08;
-      buoy.rotation.z = Math.sin(time * 0.7 + buoy.userData.phase) * 0.05;
+      if (reducedMotion) {
+        buoy.position.y = 0.05;
+        buoy.rotation.z = 0;
+      } else {
+        buoy.position.y = 0.05 + Math.sin(time * 0.9 + buoy.userData.phase) * 0.08;
+        buoy.rotation.z = Math.sin(time * 0.7 + buoy.userData.phase) * 0.05;
+      }
     }
     for (const rock of rocks) {
-      rock.position.y = 0.15 + Math.sin(time * 0.5 + rock.position.x) * 0.02;
+      rock.position.y = reducedMotion ? 0.15 : 0.15 + Math.sin(time * 0.5 + rock.position.x) * 0.02;
     }
 
     // 船
-    boat.position.set(state.x, 0.1 + waveHeight(state.x, state.z, time) * 0.32, state.z);
+    boat.position.set(
+      state.x,
+      0.1 + (reducedMotion ? 0 : waveHeight(state.x, state.z, time) * 0.32),
+      state.z,
+    );
     boat.rotation.y = -state.heading;
     if (!reducedMotion) {
       boat.rotation.x =
@@ -844,17 +858,19 @@ export function createWorld(scene, harbor, options = {}) {
     for (const guest of guests.children) {
       guest.visible = guest.userData.index < state.onboard;
     }
-    lanternLight.intensity = 42 + Math.sin(time * 2.2) * 4;
+    lanternLight.intensity = reducedMotion ? 42 : 42 + Math.sin(time * 2.2) * 4;
 
     // 乘客与接人标记
     passengerGroups.forEach((group, index) => {
       const picked = state.picked ? Boolean(state.picked[index]) : false;
       group.visible = !picked;
       if (!picked) {
-        const pulse = 0.5 + 0.5 * Math.sin(time * 3 + index * 1.7);
+        const pulse = reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(time * 3 + index * 1.7);
         group.userData.ring.scale.setScalar(0.94 + pulse * 0.16);
         group.userData.ring.material.opacity = 0.45 + pulse * 0.4;
-        group.userData.orb.position.y = 2.9 + Math.sin(time * 2 + index) * 0.13;
+        group.userData.orb.position.y = reducedMotion
+          ? 2.9
+          : 2.9 + Math.sin(time * 2 + index) * 0.13;
         group.userData.halo.position.y = group.userData.orb.position.y;
         group.userData.halo.material.opacity = 0.25 + pulse * 0.22;
         group.position.y =
@@ -863,14 +879,14 @@ export function createWorld(scene, harbor, options = {}) {
     });
 
     // 交付标记呼吸
-    const dockPulse = 0.5 + 0.5 * Math.sin(time * 2.4);
+    const dockPulse = reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(time * 2.4);
     dropRing.scale.setScalar(0.92 + dockPulse * 0.16);
     dropRingMat.opacity = 0.4 + dockPulse * 0.35;
     dropHalo.material.opacity = 0.18 + dockPulse * 0.18;
 
     // 尾流
     wakeTimer += 1 / 60;
-    if (Math.abs(state.speed) > 1.3 && wakeTimer > 0.045) {
+    if (!reducedMotion && Math.abs(state.speed) > 1.3 && wakeTimer > 0.045) {
       wakeTimer = 0;
       for (let k = 0; k < 2; k += 1) {
         const i = wakeCursor % wakeCount;

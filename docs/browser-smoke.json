@@ -1,10 +1,10 @@
 {
   "order": 12941,
   "prototype": "lantern-harbor 0.1.0-bid-preview",
-  "capturedAt": "2026-12-28T19:42:48.511Z",
+  "capturedAt": "2026-12-28T19:44:52.227Z",
   "node": "v24.14.0",
   "chrome": "Chrome/159.0.8154.113",
-  "origin": "http://127.0.0.1:56383",
+  "origin": "http://127.0.0.1:65514",
   "passed": true,
   "checks": {
     "webgl2": true,
@@ -246,22 +246,22 @@
       }
     },
     "requests": [
-      "http://127.0.0.1:56383/?manual=1&autoplay=1",
-      "http://127.0.0.1:56383/styles.css",
-      "http://127.0.0.1:56383/src/main.js",
-      "http://127.0.0.1:56383/vendor/three.module.js",
-      "http://127.0.0.1:56383/src/sim.js",
-      "http://127.0.0.1:56383/src/world.js",
-      "http://127.0.0.1:56383/vendor/three.core.js",
-      "http://127.0.0.1:56383/data/harbor.json",
-      "http://127.0.0.1:56383/?manual=1",
-      "http://127.0.0.1:56383/styles.css",
-      "http://127.0.0.1:56383/src/main.js",
-      "http://127.0.0.1:56383/vendor/three.module.js",
-      "http://127.0.0.1:56383/src/sim.js",
-      "http://127.0.0.1:56383/src/world.js",
-      "http://127.0.0.1:56383/vendor/three.core.js",
-      "http://127.0.0.1:56383/data/harbor.json"
+      "http://127.0.0.1:65514/?manual=1&autoplay=1",
+      "http://127.0.0.1:65514/styles.css",
+      "http://127.0.0.1:65514/src/main.js",
+      "http://127.0.0.1:65514/vendor/three.module.js",
+      "http://127.0.0.1:65514/src/sim.js",
+      "http://127.0.0.1:65514/src/world.js",
+      "http://127.0.0.1:65514/vendor/three.core.js",
+      "http://127.0.0.1:65514/data/harbor.json",
+      "http://127.0.0.1:65514/?manual=1",
+      "http://127.0.0.1:65514/styles.css",
+      "http://127.0.0.1:65514/src/main.js",
+      "http://127.0.0.1:65514/vendor/three.module.js",
+      "http://127.0.0.1:65514/src/sim.js",
+      "http://127.0.0.1:65514/src/world.js",
+      "http://127.0.0.1:65514/vendor/three.core.js",
+      "http://127.0.0.1:65514/data/harbor.json"
     ]
   },
   "screenshots": [
