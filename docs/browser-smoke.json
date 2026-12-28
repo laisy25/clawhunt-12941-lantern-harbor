@@ -1,0 +1,274 @@
+{
+  "order": 12941,
+  "prototype": "lantern-harbor 0.1.0-bid-preview",
+  "capturedAt": "2026-12-28T19:42:48.511Z",
+  "node": "v24.14.0",
+  "chrome": "Chrome/159.0.8154.113",
+  "origin": "http://127.0.0.1:56383",
+  "passed": true,
+  "checks": {
+    "webgl2": true,
+    "drawCalls": 199,
+    "triangles": 30338,
+    "deterministic": true,
+    "externalRequests": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": [],
+    "desktopInfo": {
+      "three": "188",
+      "webgl2": true,
+      "calls": 199,
+      "triangles": 30338,
+      "points": 970,
+      "geometries": 117,
+      "textures": 4,
+      "width": 1440,
+      "height": 900,
+      "pixelRatio": 1,
+      "status": "playing",
+      "hash": "d87ab903"
+    },
+    "projections": {
+      "moon": {
+        "x": 1110,
+        "y": 72,
+        "ndcZ": 1
+      },
+      "lighthouseLamp": {
+        "x": 603,
+        "y": 216,
+        "ndcZ": 0.997
+      },
+      "dock": {
+        "x": 935,
+        "y": 339,
+        "ndcZ": 0.997
+      },
+      "westPier": {
+        "x": 2018,
+        "y": 520,
+        "ndcZ": 0.99
+      },
+      "eastPier": {
+        "x": -17,
+        "y": 397,
+        "ndcZ": 0.994
+      },
+      "southPier": {
+        "x": -445,
+        "y": 611,
+        "ndcZ": 0.987
+      },
+      "boat": {
+        "x": 634,
+        "y": 548,
+        "ndcZ": 0.991
+      },
+      "camera": {
+        "position": [
+          -8.59,
+          7.46,
+          -31.83
+        ],
+        "yaw": 0.36,
+        "pitch": 0.22,
+        "dist": 25
+      }
+    },
+    "drive": {
+      "state": {
+        "status": "playing",
+        "t": 5.5,
+        "x": -1.374,
+        "z": 5.748,
+        "heading": 0.3491,
+        "speed": 4.47,
+        "onboard": 0,
+        "delivered": 0,
+        "picked": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "penalty": 0,
+        "collisions": 0,
+        "remaining": 144.5,
+        "hash": "912a6e3f"
+      },
+      "info": {
+        "three": "188",
+        "webgl2": true,
+        "calls": 174,
+        "triangles": 29602,
+        "points": 970,
+        "geometries": 117,
+        "textures": 4,
+        "width": 1440,
+        "height": 900,
+        "pixelRatio": 1,
+        "status": "playing",
+        "hash": "912a6e3f"
+      }
+    },
+    "determinism": {
+      "sameHash": true,
+      "a": {
+        "status": "playing",
+        "t": 10,
+        "x": -12.337,
+        "z": 8.587,
+        "heading": 1.677,
+        "speed": 0.009,
+        "onboard": 0,
+        "delivered": 0,
+        "picked": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "penalty": 6,
+        "collisions": 2,
+        "remaining": 134,
+        "hash": "3f962837"
+      },
+      "b": {
+        "status": "playing",
+        "t": 10,
+        "x": -12.337,
+        "z": 8.587,
+        "heading": 1.677,
+        "speed": 0.009,
+        "onboard": 0,
+        "delivered": 0,
+        "picked": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "penalty": 6,
+        "collisions": 2,
+        "remaining": 134,
+        "hash": "3f962837"
+      }
+    },
+    "route": {
+      "legs": [
+        {
+          "name": "pier-3",
+          "ticks": 521
+        },
+        {
+          "name": "pier-1",
+          "ticks": 961
+        },
+        {
+          "name": "pier-2",
+          "ticks": 938
+        },
+        {
+          "name": "lighthouse-dock",
+          "ticks": 868
+        }
+      ],
+      "state": {
+        "status": "won",
+        "t": 54.8,
+        "x": 1.174,
+        "z": 21.389,
+        "heading": 0.905,
+        "speed": 0.799,
+        "onboard": 0,
+        "delivered": 6,
+        "picked": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "penalty": 12,
+        "collisions": 4,
+        "remaining": 83.2,
+        "hash": "50bd829b"
+      },
+      "won": true
+    },
+    "mobileStart": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "overlayScrollHeight": 844,
+      "overlayClientHeight": 844,
+      "cardLeft": 14,
+      "cardRight": 381,
+      "cardTop": 87,
+      "cardBottom": 757,
+      "horizontalOverflow": false
+    },
+    "mobilePlay": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "horizontalOverflow": false,
+      "touchVisible": true,
+      "state": {
+        "status": "playing",
+        "t": 3,
+        "x": 0.66,
+        "z": -6.189,
+        "heading": 0,
+        "speed": 4.471,
+        "onboard": 0,
+        "delivered": 0,
+        "picked": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "penalty": 0,
+        "collisions": 0,
+        "remaining": 147,
+        "hash": "96e3b93f"
+      }
+    },
+    "requests": [
+      "http://127.0.0.1:56383/?manual=1&autoplay=1",
+      "http://127.0.0.1:56383/styles.css",
+      "http://127.0.0.1:56383/src/main.js",
+      "http://127.0.0.1:56383/vendor/three.module.js",
+      "http://127.0.0.1:56383/src/sim.js",
+      "http://127.0.0.1:56383/src/world.js",
+      "http://127.0.0.1:56383/vendor/three.core.js",
+      "http://127.0.0.1:56383/data/harbor.json",
+      "http://127.0.0.1:56383/?manual=1",
+      "http://127.0.0.1:56383/styles.css",
+      "http://127.0.0.1:56383/src/main.js",
+      "http://127.0.0.1:56383/vendor/three.module.js",
+      "http://127.0.0.1:56383/src/sim.js",
+      "http://127.0.0.1:56383/src/world.js",
+      "http://127.0.0.1:56383/vendor/three.core.js",
+      "http://127.0.0.1:56383/data/harbor.json"
+    ]
+  },
+  "screenshots": [
+    "docs/preview-desktop.png",
+    "docs/preview-gameplay.png",
+    "docs/preview-win.png",
+    "docs/preview-mobile-start.png",
+    "docs/preview-mobile-play.png"
+  ]
+}

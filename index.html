@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>灯港夜渡 · Lantern Harbor</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="灯港夜渡 3D 场景：夜雾中的低多边形港口，灯塔光束扫过水面"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">灯</span>
+          <div>
+            <h1>灯港夜渡</h1>
+            <p>LANTERN HARBOR · 摆渡人试航</p>
+          </div>
+        </div>
+
+        <div class="timer" role="timer" aria-label="剩余时间">
+          <span id="time">02:30</span>
+          <small>剩余时间</small>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="delivered-count">0 / 6</strong>
+            <span>已送达</span>
+          </div>
+          <div class="stat">
+            <strong><span id="onboard-count">0</span><i>位</i></strong>
+            <span>船上</span>
+          </div>
+          <div class="stat">
+            <strong><span id="speed-value">0.0</span><i>m/s</i></strong>
+            <span>船速</span>
+          </div>
+          <button id="pause-button" class="ghost" type="button" aria-label="暂停游戏">暂停</button>
+        </div>
+      </header>
+
+      <aside class="mission panel" aria-label="任务说明">
+        <p class="eyebrow">夜航任务</p>
+        <p id="mission-hint" class="mission-hint" aria-live="polite">
+          靠近亮灯的栈桥，把船速降到 1.4 m/s 以下接上乘客。
+        </p>
+        <ul class="pier-list">
+          <li data-pier="pier-1">
+            <span class="dot amber"></span>
+            <span class="pier-name">一号栈桥</span>
+            <span class="pier-count" id="pier-one">2 待接</span>
+          </li>
+          <li data-pier="pier-2">
+            <span class="dot red"></span>
+            <span class="pier-name">二号栈桥</span>
+            <span class="pier-count" id="pier-two">2 待接</span>
+          </li>
+          <li data-pier="pier-3">
+            <span class="dot green"></span>
+            <span class="pier-name">三号栈桥</span>
+            <span class="pier-count" id="pier-three">2 待接</span>
+          </li>
+          <li class="drop-row">
+            <span class="dot cyan"></span>
+            <span class="pier-name">灯塔码头</span>
+            <span class="pier-count">减速 ≤ 1.0 m/s 靠泊</span>
+          </li>
+        </ul>
+        <p class="mission-foot">撞上栈桥、堤岸或礁石会扣 3 秒。</p>
+      </aside>
+
+      <aside class="minimap panel" aria-label="港区小地图">
+        <div class="minimap-head">
+          <span class="eyebrow">港图</span>
+          <span class="compass" aria-hidden="true">N<i></i></span>
+        </div>
+        <canvas id="minimap" width="220" height="220" aria-label="港口小地图：岸线、栈桥、礁石、乘客与船位"></canvas>
+        <p class="minimap-foot">灯点 = 待接乘客 · 青圈 = 灯塔码头</p>
+      </aside>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <footer class="help" aria-label="操作提示">
+        <span><kbd>W</kbd><kbd>S</kbd> 油门</span>
+        <span><kbd>A</kbd><kbd>D</kbd> 转向</span>
+        <span><kbd>空格</kbd> 制动</span>
+        <span><kbd>鼠标拖动</kbd> 视角</span>
+        <span><kbd>C</kbd> 俯视</span>
+        <span><kbd>P</kbd> 暂停</span>
+        <span><kbd>R</kbd> 重来</span>
+      </footer>
+
+      <div id="touch-controls" class="touch-controls" aria-label="触屏操作">
+        <div class="touch-cluster touch-steer">
+          <button id="touch-left" type="button" aria-label="左转">◀</button>
+          <button id="touch-right" type="button" aria-label="右转">▶</button>
+        </div>
+        <div class="touch-cluster touch-drive">
+          <button id="touch-brake" type="button" aria-label="制动">刹</button>
+          <button id="touch-down" type="button" aria-label="倒车">▼</button>
+          <button id="touch-up" type="button" aria-label="前进">▲</button>
+        </div>
+      </div>
+
+      <section id="overlay-start" class="overlay" aria-labelledby="start-title">
+        <div class="card start-card">
+          <p class="eyebrow">CLAWHUNT #12941 · 3D 游戏场景 · 中等 · 投标原型</p>
+          <h2 id="start-title">灯港夜渡</h2>
+          <p class="lead">把 6 位夜归人接上船，在 150 秒内送到灯塔码头。</p>
+          <p class="body">
+            雾从江口漫进来。小渡船只有一盏舷灯，三座栈桥各站着两位等船的人。靠近栈桥、把船速压到
+            <strong>1.4 m/s</strong> 以下接人；回到灯塔码头，把船速压到 <strong>1.0 m/s</strong> 以下靠泊。
+            撞上栈桥、堤岸或礁石，雾钟会吞掉 3 秒。
+          </p>
+          <div class="start-grid">
+            <div>
+              <h3>操船</h3>
+              <p><kbd>W</kbd><kbd>S</kbd> 油门 · <kbd>A</kbd><kbd>D</kbd> 转向 · <kbd>空格</kbd> 制动</p>
+            </div>
+            <div>
+              <h3>视角</h3>
+              <p>鼠标拖动环视，滚轮缩放，<kbd>C</kbd> 切换俯视。<kbd>P</kbd> 暂停，<kbd>R</kbd> 重来。</p>
+            </div>
+            <div>
+              <h3>场景</h3>
+              <p>固定 60 Hz 确定性操船内核与渲染分离；航速、转向、碰撞、接人半径全部由 <code>data/harbor.json</code> 驱动。</p>
+            </div>
+            <div>
+              <h3>说明</h3>
+              <p>本次投标阶段的可玩原型：自拟虚构港口，程序化生成，无外部素材；正式题包将补齐四件套与 rubric。</p>
+            </div>
+          </div>
+          <button id="start-button" class="primary" type="button">启航</button>
+          <p class="fine">建议桌面端 Chrome / Edge；触屏设备会显示方向与油门按钮。</p>
+        </div>
+      </section>
+
+      <section id="overlay-pause" class="overlay hidden" aria-labelledby="pause-title">
+        <div class="card small-card">
+          <p class="eyebrow">泊在雾里</p>
+          <h2 id="pause-title">暂泊</h2>
+          <p class="body">河口的水流和 150 秒计时都停住了。</p>
+          <div class="button-row">
+            <button id="pause-continue" class="primary" type="button">继续航行</button>
+            <button id="pause-restart" class="ghost big" type="button">重新开始</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="overlay-end" class="overlay hidden" aria-labelledby="end-title">
+        <div class="card small-card">
+          <p class="eyebrow" id="end-eyebrow">航行记录</p>
+          <h2 id="end-title">靠泊完成</h2>
+          <p class="body" id="end-detail"></p>
+          <p class="hash">回放校验码 <code id="end-hash">00000000</code></p>
+          <div class="button-row">
+            <button id="end-restart" class="primary" type="button">再来一趟</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

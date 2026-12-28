@@ -1,0 +1,15 @@
+{
+  "name": "lantern-harbor-bid-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "灯港夜渡 — 低多边形夜港摆渡 3D 游戏场景原型（ClawHunt #12941 投标预览）",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/sim.test.mjs tests/package.test.mjs",
+    "capture": "node scripts/capture.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

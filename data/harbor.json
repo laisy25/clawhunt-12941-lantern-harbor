@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "lantern-harbor-01",
+  "title": "灯港夜渡",
+  "subtitle": "雾港摆渡人试航",
+  "version": "0.1.0-preview",
+  "tickHz": 60,
+  "timeLimitSec": 150,
+  "world": {
+    "radius": 30
+  },
+  "boat": {
+    "start": { "x": 0, "z": -14, "headingDeg": 0 },
+    "maxForward": 6.0,
+    "maxReverse": 1.8,
+    "accel": 2.2,
+    "reverseAccel": 1.4,
+    "dragLinear": 0.18,
+    "dragQuadratic": 0.028,
+    "brakeDrag": 2.2,
+    "turnRateDeg": 80,
+    "turnFullSpeed": 3.5,
+    "minTurnFactor": 0.3,
+    "hullRadius": 1.0
+  },
+  "current": { "x": 0.22, "z": 0.0 },
+  "pickup": { "radius": 3.4, "maxSpeed": 1.4 },
+  "dock": {
+    "x": 0,
+    "z": 25.0,
+    "radius": 3.8,
+    "maxSpeed": 1.0,
+    "label": "灯塔码头"
+  },
+  "collision": {
+    "penaltySec": 3,
+    "cooldownSec": 1.2,
+    "speedFactor": 0.35
+  },
+  "quays": [
+    { "id": "north-quay", "x": 0, "z": 33, "w": 80, "d": 8 },
+    { "id": "south-quay", "x": 0, "z": -33, "w": 80, "d": 8 },
+    { "id": "west-quay", "x": -33, "z": 0, "w": 8, "d": 66 },
+    { "id": "east-quay", "x": 33, "z": 0, "w": 8, "d": 66 }
+  ],
+  "piers": [
+    { "id": "pier-1", "label": "一号栈桥", "x": -26.8, "z": -6, "w": 5.4, "d": 2.6 },
+    { "id": "pier-2", "label": "二号栈桥", "x": 26.8, "z": -10, "w": 5.4, "d": 2.6 },
+    { "id": "pier-3", "label": "三号栈桥", "x": 12, "z": -26.6, "w": 2.8, "d": 5.8 },
+    { "id": "main-dock", "label": "灯塔码头", "x": 0, "z": 26.8, "w": 6.6, "d": 5.4 }
+  ],
+  "rocks": [
+    { "x": -14, "z": 11, "r": 1.8 },
+    { "x": 15, "z": -17, "r": 1.6 },
+    { "x": -19, "z": -18, "r": 1.2 },
+    { "x": 22, "z": 15, "r": 1.4 }
+  ],
+  "buoys": [
+    { "x": 0, "z": -7, "color": "amber" },
+    { "x": -9, "z": 2, "color": "green" },
+    { "x": 9, "z": 2, "color": "red" },
+    { "x": 0, "z": 14, "color": "amber" },
+    { "x": 20, "z": -3, "color": "green" },
+    { "x": -20, "z": -21, "color": "red" }
+  ],
+  "passengers": [
+    { "id": "p1", "name": "修灯匠·阿澄", "pier": "pier-1", "x": -25.1, "z": -6.6 },
+    { "id": "p2", "name": "守塔人·木伯", "pier": "pier-1", "x": -25.1, "z": -5.4 },
+    { "id": "p3", "name": "邮差·小满", "pier": "pier-2", "x": 25.1, "z": -10.6 },
+    { "id": "p4", "name": "画师·青禾", "pier": "pier-2", "x": 25.1, "z": -9.4 },
+    { "id": "p5", "name": "修表匠·老秦", "pier": "pier-3", "x": 12.6, "z": -24.9 },
+    { "id": "p6", "name": "学生·阿澈", "pier": "pier-3", "x": 11.4, "z": -24.9 }
+  ],
+  "lighthouse": { "x": 23, "z": 30 }
+}
